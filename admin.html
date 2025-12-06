@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Xe Điện</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* nhẹ để căn login giữa trang */
+    #loginCard { max-width:420px; margin:28px auto; }
+    #loginCard .small { color:var(--muted); margin-top:6px; }
+    #logoutBtn{ margin-left:8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ADMIN – QUẢN LÝ XE ĐIỆN</h1>
+  <div class="header-actions">
+    <a href="index.html">🏠 Trang chủ</a>
+    <button id="logoutBtn" class="btn" style="display:none" onclick="logoutAdmin()">Đăng xuất</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Login card: hiển thị khi chưa đăng nhập -->
+  <div id="loginCard" class="card" style="display:none">
+    <h2 style="margin:0 0 8px 0">Đăng nhập Admin</h2>
+    <input id="adminPass" placeholder="Mật khẩu" type="password">
+    <div style="margin-top:10px; display:flex; gap:8px;">
+      <button class="btn" onclick="loginAdmin()">Đăng nhập</button>
+    </div>
+    <div id="loginError" class="small" style="color:#ff8b8b;margin-top:8px;display:none">Mật khẩu không đúng</div>
+    <div class="small" style="margin-top:10px">Nhập mật khẩu để truy cập khu vực quản trị.</div>
+  </div>
+
+  <!-- Bọc toàn bộ nội dung admin hiện có để ẩn khi chưa đăng nhập -->
+  <div id="adminPanel" style="display:none">
+    <h2>Thêm Sản Phẩm</h2>
+
+    <div class="controls">
+      <input id="name" placeholder="Tên xe" type="text">
+      <input id="price" placeholder="Giá" type="number">
+      <input id="img" placeholder="Link ảnh" type="text">
+      <button onclick="addProduct()" class="btn">Thêm</button>
+    </div>
+
+    <h2>Sản phẩm hiện có</h2>
+    <div id="adminProductList" class="panel">
+      <!-- ...existing code... (JS will render .admin-row entries here) -->
+    </div>
+
+    <h2>Đơn hàng</h2>
+    <div id="orderList" class="panel">
+      <!-- ...existing code... (JS will render orders here) -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // mật khẩu admin: admin04112011
+  const ADMIN_PW = 'admin04112011';
+
+  function showLogin(show) {
+    document.getElementById('loginCard').style.display = show ? 'block' : 'none';
+    document.getElementById('adminPanel').style.display = show ? 'none' : 'block';
+    document.getElementById('logoutBtn').style.display = show ? 'none' : 'inline-block';
+  }
+
+  function loginAdmin(){
+    const v = document.getElementById('adminPass').value || '';
+    const err = document.getElementById('loginError');
+    if (v === ADMIN_PW) {
+      sessionStorage.setItem('isAdmin', '1');
+      err.style.display = 'none';
+      showLogin(false);
+      // clear password input
+      document.getElementById('adminPass').value = '';
+    } else {
+      err.style.display = 'block';
+    }
+  }
+
+  function logoutAdmin(){
+    sessionStorage.removeItem('isAdmin');
+    showLogin(true);
+  }
+
+  // Khi tải trang, kiểm tra session
+  (function initAdminView(){
+    const isAdmin = sessionStorage.getItem('isAdmin') === '1';
+    showLogin(!isAdmin);
+  })();
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>

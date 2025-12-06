@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Shop Xe Điện</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>SHOP XE ĐIỆN</h1>
+  <div class="header-actions">
+    <a href="cart.html">🛒 Giỏ hàng</a>
+  </div>
+</header>
+
+<div class="container">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <h2 style="margin:0">Sản phẩm</h2>
+    <div class="small">Chọn mẫu, thêm vào giỏ và thanh toán nhanh</div>
+  </div>
+
+  <!-- productList sẽ được JS render thành một grid các .card -->
+  <div id="productList" class="grid">
+    <!-- ...existing code... (JS will inject product cards here) -->
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giỏ Hàng</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Giỏ Hàng</h1>
+  <div class="header-actions">
+    <a href="index.html">◀ Quay lại</a>
+  </div>
+</header>
+
+<div class="container">
+  <div id="cartList">
+    <!-- ...existing code... (JS will render .cart-item blocks here) -->
+  </div>
+
+  <div class="cart-total">
+    <div class="small">Tổng cộng</div>
+    <div id="cartTotal" style="font-weight:800;color:var(--accent)">0₫</div>
+  </div>
+
+  <div style="margin-top:14px">
+    <button onclick="checkout()" class="btn">Thanh toán</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
